@@ -67,20 +67,36 @@ Options:
 
 See [.env.example](./.env.example).
 
-## Example output
+## A real run
+
+`npm start -- aerodrome-finance` on 31 December 2026. Progress goes to stderr:
 
 ```text
-agent wallet main 0x5FA6…B2B3 | budget $0.05 | live
+agent wallet main 0x5FA621E48D85B5D61eeFFbd7638151F2d33AB2B3 | budget $0.05 | live
 plan  market data  -> coingecko-x402 (CoinGecko) at $0.005
 plan  news         -> exa (Exa) at $0.007
 plan  total $0.012 of $0.05
 pay   market data  coingecko-x402 ...
-paid  market data  $0.005  https://basescan.org/tx/0x…
+paid  market data  $0.005  https://basescan.org/tx/0xe9eb1892174d4b7fc2f0cadb9504e9c24a99594da2b97a7ece5198519e742d7e
 pay   news         exa ...
-paid  news         $0.007  https://basescan.org/tx/0x…
+paid  news         $0.007  https://basescan.org/tx/0x24d2ced939fb360280b646776c90382b3bc9274100ddc34b29d2078460503981
 ```
 
-Then the briefing, with a market table, dated news links and a payments table.
+The briefing goes to stdout (news list shortened):
+
+| Price | 24h change | Market cap | 24h volume | Source updated |
+| --- | --- | --- | --- | --- |
+| $0.432754 | +11.31% | $77.01M | $5.78M | 2026-12-31T05:35:40.000Z |
+
+- 2026-12-25: Aerodrome Tops $1.4B Trading Volume in First Two Months on Arbitrum (mempoolbrief.com)
+- 2026-12-25: Aerodrome (AERO) Fees Hit $629M, Nearly Double Its Market Cap (cryptonews.net)
+
+Both payments are USDC transfers on Base mainnet from the agent wallet, and anyone can check them:
+
+| Step | Provider | Paid | Base mainnet transaction |
+| --- | --- | --- | --- |
+| Market data | `coingecko-x402` | 0.005 USDC | [0xe9eb1892…742d7e](https://basescan.org/tx/0xe9eb1892174d4b7fc2f0cadb9504e9c24a99594da2b97a7ece5198519e742d7e) |
+| News | `exa` | 0.007 USDC | [0x24d2ced9…503981](https://basescan.org/tx/0x24d2ced939fb360280b646776c90382b3bc9274100ddc34b29d2078460503981) |
 
 ## How it works
 
