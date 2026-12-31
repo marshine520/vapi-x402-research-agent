@@ -1,0 +1,19 @@
+{
+  "name": "vapi-x402-research-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Base AI agent that buys market data and news per request from vAPI Call over x402, inside a per-run budget, and returns a sourced briefing with onchain payment receipts.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/agent.ts",
+    "plan": "node src/agent.ts --dry-run",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "vapi-network": "^0.24.0"
+  }
+}
