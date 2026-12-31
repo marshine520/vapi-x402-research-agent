@@ -16,6 +16,10 @@ The default plan uses two paid partner APIs:
 
 One run costs about **$0.012**. The agent does not use mocked responses. Every result comes from a live paid call.
 
+**Demo video** (unedited, end to end): [watch on Google Drive](https://drive.google.com/file/d/1DjaPgNbHYWd6om8IlL0Nq7mMmgkg-f5O/view?usp=sharing)
+
+**Base mainnet payment** from that run: [0x84310d71…3649e5](https://basescan.org/tx/0x84310d71c8337d9d1195968f118c2b89d67e5c7237e4715d0e2f679c5d3649e5) (0.005 USDC to CoinGecko over x402)
+
 ## Why it is useful for agents
 
 An autonomous agent has no API keys and no accounts. It has a wallet. This agent shows the pattern end to end:
@@ -69,7 +73,7 @@ See [.env.example](./.env.example).
 
 ## A real run
 
-`npm start -- aerodrome-finance` on 31 December 2026. Progress goes to stderr:
+`npm start -- aerodrome-finance` on 31 December 2026, the run shown in the demo video. Progress goes to stderr:
 
 ```text
 agent wallet main 0x5FA621E48D85B5D61eeFFbd7638151F2d33AB2B3 | budget $0.05 | live
@@ -77,26 +81,28 @@ plan  market data  -> coingecko-x402 (CoinGecko) at $0.005
 plan  news         -> exa (Exa) at $0.007
 plan  total $0.012 of $0.05
 pay   market data  coingecko-x402 ...
-paid  market data  $0.005  https://basescan.org/tx/0xe9eb1892174d4b7fc2f0cadb9504e9c24a99594da2b97a7ece5198519e742d7e
+paid  market data  $0.005  https://basescan.org/tx/0x84310d71c8337d9d1195968f118c2b89d67e5c7237e4715d0e2f679c5d3649e5
 pay   news         exa ...
-paid  news         $0.007  https://basescan.org/tx/0x24d2ced939fb360280b646776c90382b3bc9274100ddc34b29d2078460503981
+paid  news         $0.007  https://basescan.org/tx/0xf26bc0f8de2bc7cbbe096136b8c0a6fcc09b087ea8becae22f00c949c17dccca
 ```
 
 The briefing goes to stdout (news list shortened):
 
 | Price | 24h change | Market cap | 24h volume | Source updated |
 | --- | --- | --- | --- | --- |
-| $0.432754 | +11.31% | $77.01M | $5.78M | 2026-12-31T05:35:40.000Z |
+| $0.403493 | +1.50% | $71.49M | $7.29M | 2026-12-31T17:35:32.000Z |
 
+- 2026-12-29: $AERO LPs can pick fees or rewards (kucoin.com)
 - 2026-12-25: Aerodrome Tops $1.4B Trading Volume in First Two Months on Arbitrum (mempoolbrief.com)
-- 2026-12-25: Aerodrome (AERO) Fees Hit $629M, Nearly Double Its Market Cap (cryptonews.net)
 
 Both payments are USDC transfers on Base mainnet from the agent wallet, and anyone can check them:
 
 | Step | Provider | Paid | Base mainnet transaction |
 | --- | --- | --- | --- |
-| Market data | `coingecko-x402` | 0.005 USDC | [0xe9eb1892…742d7e](https://basescan.org/tx/0xe9eb1892174d4b7fc2f0cadb9504e9c24a99594da2b97a7ece5198519e742d7e) |
-| News | `exa` | 0.007 USDC | [0x24d2ced9…503981](https://basescan.org/tx/0x24d2ced939fb360280b646776c90382b3bc9274100ddc34b29d2078460503981) |
+| Market data | `coingecko-x402` | 0.005 USDC | [0x84310d71…3649e5](https://basescan.org/tx/0x84310d71c8337d9d1195968f118c2b89d67e5c7237e4715d0e2f679c5d3649e5) |
+| News | `exa` | 0.007 USDC | [0xf26bc0f8…7dccca](https://basescan.org/tx/0xf26bc0f8de2bc7cbbe096136b8c0a6fcc09b087ea8becae22f00c949c17dccca) |
+
+If the agent stops with `ETIMEDOUT` while paying, your network may need a proxy for outbound HTTPS. Set `NODE_USE_ENV_PROXY=1` and `HTTPS_PROXY` (for example `http://127.0.0.1:7890`) in the same shell before `npm start`.
 
 ## How it works
 
