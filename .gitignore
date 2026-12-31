@@ -2,3 +2,5 @@ node_modules/
 runs/
 .env
 explore-*.mjs
+run.out
+run.err

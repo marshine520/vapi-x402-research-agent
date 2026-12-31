@@ -33,7 +33,8 @@ type Step = {
   name: string;
   query: string;
   preferred: string;
-  request: (coin: string) => { method: string; url?: string; body?: unknown };
+  // Calls go through the vAPI listing id, so for GET the body object becomes URL query parameters.
+  request: (coin: string) => { method: string; body?: unknown };
 };
 
 const STEPS: Step[] = [
@@ -43,10 +44,14 @@ const STEPS: Step[] = [
     preferred: "coingecko-x402",
     request: (coin) => ({
       method: "GET",
-      url:
-        "https://pro-api.coingecko.com/api/v3/x402/simple/price" +
-        `?ids=${encodeURIComponent(coin)}&vs_currencies=usd&include_market_cap=true` +
-        "&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true",
+      body: {
+        ids: coin,
+        vs_currencies: "usd",
+        include_market_cap: "true",
+        include_24hr_vol: "true",
+        include_24hr_change: "true",
+        include_last_updated_at: "true",
+      },
     }),
   },
   {
